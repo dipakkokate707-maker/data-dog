@@ -15,3 +15,11 @@ else
   echo "FAILED"
 fi
 }
+
+
+
+
+for container
+
+usermod -a -G docker dd-agent
+systemctl restart datadog-agent
