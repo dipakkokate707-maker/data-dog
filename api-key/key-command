@@ -1,0 +1,17 @@
+sudo datadog-agent status | grep -i -A3 "API Keys errors"
+
+
+{
+read -rsp "Paste API key, then press Enter: " KEY; echo
+KEY=$(printf '%s' "$KEY" | tr -cd 'a-zA-Z0-9')
+echo "Length: ${#KEY}"
+RESULT=$(curl -s -H "DD-API-KEY: $KEY" https://api.datadoghq.com/api/v1/validate)
+echo "Datadog says: $RESULT"
+if echo "$RESULT" | grep -q '"valid":true'; then
+  sed -i "s/^api_key:.*/api_key: $KEY/" /etc/datadog-agent/datadog.yaml
+  systemctl restart datadog-agent
+  echo "SUCCESS"
+else
+  echo "FAILED"
+fi
+}
