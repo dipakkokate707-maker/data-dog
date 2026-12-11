@@ -1,0 +1,27 @@
+enable log connection
+
+
+cat >> /etc/datadog-agent/datadog.yaml <<'EOF'
+
+logs_enabled: true
+logs_config:
+  container_collect_all: true
+EOF
+
+usermod -aG docker dd-agent
+systemctl restart datadog-agent
+datadog-agent status
+-------------------------------------------------------------------
+
+create traffic
+
+curl localhost:8080
+curl localhost:8080/wrongpage
+docker stats --no-stream
+docker logs --timestamps web
+
+________________________________________________________________________
+
+cpu test and alert
+
+docker run -d --name cpu-test --cpus="0.5" busybox sh -c "while :; do :; done"
